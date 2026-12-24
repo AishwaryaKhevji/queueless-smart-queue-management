@@ -1,0 +1,82 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "admins": {
+      ".read": false,
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": false
+      }
+    },
+
+    "hospital": {
+      "services": {
+        ".read": true,
+        ".write": "auth != null && auth.token.firebase.sign_in_provider !== 'anonymous' && root.child('admins').child(auth.uid).val() === true"
+      },
+      "counters": {
+        ".read": true,
+        ".write": "auth != null && auth.token.firebase.sign_in_provider !== 'anonymous' && root.child('admins').child(auth.uid).val() === true"
+      },
+      "history": {
+        ".read": "auth != null && auth.token.firebase.sign_in_provider !== 'anonymous' && root.child('admins').child(auth.uid).val() === true",
+        ".write": "auth != null && auth.token.firebase.sign_in_provider !== 'anonymous' && root.child('admins').child(auth.uid).val() === true"
+      },
+      "meta": {
+        ".read": true,
+        ".write": "auth != null && auth.token.firebase.sign_in_provider !== 'anonymous' && root.child('admins').child(auth.uid).val() === true",
+        "lastSeq": {
+          ".write": "auth != null",
+          ".validate": "newData.isNumber() && newData.val() >= 0 && (!data.exists() || newData.val() === data.val() + 1 || (auth.token.firebase.sign_in_provider !== 'anonymous' && root.child('admins').child(auth.uid).val() === true))"
+        },
+        "date": {
+          ".write": "auth != null",
+          ".validate": "newData.isString() && newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}$/)"
+        }
+      },
+      "tokens": {
+        ".read": true,
+        "$tokenId": {
+          ".write": "auth != null && ((!data.exists() && newData.child('status').val() === 'waiting' && newData.child('division').val() === 'hospital' && $tokenId.matches(/^H\\d{3,}$/)) || (auth.token.firebase.sign_in_provider !== 'anonymous' && root.child('admins').child(auth.uid).val() === true))",
+          ".validate": "newData.hasChildren(['id', 'number', 'division', 'serviceId', 'service', 'status', 'createdAt']) && newData.child('division').val() === 'hospital'"
+        }
+      }
+    },
+
+    "bank": {
+      "services": {
+        ".read": true,
+        ".write": "auth != null && auth.token.firebase.sign_in_provider !== 'anonymous' && root.child('admins').child(auth.uid).val() === true"
+      },
+      "counters": {
+        ".read": true,
+        ".write": "auth != null && auth.token.firebase.sign_in_provider !== 'anonymous' && root.child('admins').child(auth.uid).val() === true"
+      },
+      "history": {
+        ".read": "auth != null && auth.token.firebase.sign_in_provider !== 'anonymous' && root.child('admins').child(auth.uid).val() === true",
+        ".write": "auth != null && auth.token.firebase.sign_in_provider !== 'anonymous' && root.child('admins').child(auth.uid).val() === true"
+      },
+      "meta": {
+        ".read": true,
+        ".write": "auth != null && auth.token.firebase.sign_in_provider !== 'anonymous' && root.child('admins').child(auth.uid).val() === true",
+        "lastSeq": {
+          ".write": "auth != null",
+          ".validate": "newData.isNumber() && newData.val() >= 0 && (!data.exists() || newData.val() === data.val() + 1 || (auth.token.firebase.sign_in_provider !== 'anonymous' && root.child('admins').child(auth.uid).val() === true))"
+        },
+        "date": {
+          ".write": "auth != null",
+          ".validate": "newData.isString() && newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}$/)"
+        }
+      },
+      "tokens": {
+        ".read": true,
+        "$tokenId": {
+          ".write": "auth != null && ((!data.exists() && newData.child('status').val() === 'waiting' && newData.child('division').val() === 'bank' && $tokenId.matches(/^B\\d{3,}$/)) || (auth.token.firebase.sign_in_provider !== 'anonymous' && root.child('admins').child(auth.uid).val() === true))",
+          ".validate": "newData.hasChildren(['id', 'number', 'division', 'serviceId', 'service', 'status', 'createdAt']) && newData.child('division').val() === 'bank'"
+        }
+      }
+    }
+  }
+}
