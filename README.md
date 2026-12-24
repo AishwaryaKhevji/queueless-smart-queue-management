@@ -192,7 +192,8 @@ Add screenshots of your running pages to a `screenshots/` folder and update the 
 
 ## Author
 
-- **Name:** `[Your Full Name]`
-- **GitHub:** `[https://github.com/your-username]`
-- **Email / LinkedIn:** `[Your Email or LinkedIn Profile]`
+- **Name:** `[Aishwarya Khevji]`
+- **GitHub:** `[https://github.com/AishwaryaKhevji]`
+- **Email / LinkedIn:** `[agk111swe@gmail.com]`
 - **Live Demo:** [https://unique-pudding-1932a6.netlify.app/](https://unique-pudding-1932a6.netlify.app/)
+
